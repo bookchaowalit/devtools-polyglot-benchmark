@@ -1,0 +1,83 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W4-http-db",
+  "lane": "go-fiber",
+  "commit": "130225d2100d09082369824512de148c9007bb71",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "group": "go-rust-variants",
+  "parent": "go-nethttp",
+  "change": "Fiber v2 on fasthttp instead of net/http",
+  "runtime": {
+    "language": "go",
+    "version": "go version go1.27.2 linux/amd64",
+    "framework": "fiber (fasthttp)"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "rps": {
+      "median": 7778.973484659042,
+      "min": 7768.527067444741,
+      "max": 7866.025969382852,
+      "runs": [
+        7778.973484659042,
+        7768.527067444741,
+        7817.023802626605,
+        7774.220035127733,
+        7866.025969382852
+      ]
+    },
+    "p50_ms": {
+      "median": 5.798191,
+      "min": 5.752363,
+      "max": 5.809297,
+      "runs": [
+        5.802977,
+        5.809297,
+        5.7844109999999995,
+        5.798191,
+        5.752363
+      ]
+    },
+    "p95_ms": {
+      "median": 10.346013,
+      "min": 10.162812,
+      "max": 10.404769,
+      "runs": [
+        10.349609,
+        10.346013,
+        10.260015000000001,
+        10.404769,
+        10.162812
+      ]
+    },
+    "p99_ms": {
+      "median": 11.927211,
+      "min": 11.837727,
+      "max": 12.019726,
+      "runs": [
+        11.927211,
+        12.002652000000001,
+        11.888542000000001,
+        12.019726,
+        11.837727
+      ]
+    },
+    "error_rate": 0.0,
+    "peak_rss_mib": 33.5546875
+  }
+}
