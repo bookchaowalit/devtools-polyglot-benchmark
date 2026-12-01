@@ -1,5 +1,5 @@
 # Verification branch only. Action inputs are taken from the two review commits.
-# Cloud benchmark review: 9b84d968cbfa87b16895527a97f92c0f94a0c074
+# Cloud benchmark review: 194c9164a15eb1d24b47e7d495c65a808281231f
 name: Benchmark artifact round trip
 'on':
   push:
@@ -46,17 +46,20 @@ jobs:
 
         '
     - name: Keep the records even if publishing fails
+      id: results
+      if: always()
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
         name: bench-results-${{ github.run_id }}
         path: results/
         if-no-files-found: ignore
+    outputs: &id001
+      results_artifact_id: ${{ steps.results.outputs.artifact-id }}
   verify-download:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs:
     - polyglot-upload
-    - cloud-upload
     steps:
     - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
       with:
@@ -69,12 +72,54 @@ jobs:
         printf ''%s\n'' python-variants | cmp - results/action-runtime-python-variants/run.json
 
         '
+  verify-cloud-download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - cloud-upload
+    if: always() && needs.cloud-upload.outputs.results_artifact_id != ''
+    steps:
     - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
       with:
-        name: bench-results-${{ github.run_id }}
+        artifact-ids: ${{ needs.cloud-upload.outputs.results_artifact_id }}
         path: ${{ runner.temp }}/results
-      continue-on-error: true
     - name: Verify Cloud benchmark named artifact and destination
       run: 'printf ''%s\n'' ''cloud fixture'' | cmp - "$RUNNER_TEMP/results/action-runtime-cloud/run.json"
 
         '
+  cloud-no-results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: *id001
+    steps:
+    - name: Keep the records even if publishing fails
+      id: results
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        name: empty-bench-results-${{ github.run_id }}
+        path: results/
+        if-no-files-found: ignore
+  publish-without-results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - cloud-no-results
+    if: always() && needs.cloud-no-results.outputs.results_artifact_id != ''
+    steps:
+    - run: 'echo ''Unexpected publish eligibility for an empty upload''
+
+        exit 1
+
+        '
+  verify-no-results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - cloud-no-results
+    - publish-without-results
+    if: always()
+    steps:
+    - env:
+        PUBLISH_RESULT: ${{ needs.publish-without-results.result }}
+      run: test "$PUBLISH_RESULT" = skipped
