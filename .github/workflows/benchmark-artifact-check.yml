@@ -1,0 +1,80 @@
+# Verification branch only. Action inputs are taken from the two review commits.
+# Cloud benchmark review: 9b84d968cbfa87b16895527a97f92c0f94a0c074
+name: Benchmark artifact round trip
+'on':
+  push:
+    branches:
+    - review/estate-node24-artifact-check
+permissions: {}
+jobs:
+  polyglot-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        group:
+        - core
+        - python-variants
+    steps:
+    - name: Prepare synthetic benchmark record
+      env:
+        GROUP: ${{ matrix.group }}
+      run: 'mkdir -p "results/action-runtime-$GROUP"
+
+        : > results/.gitkeep
+
+        printf ''%s\n'' "$GROUP" > "results/action-runtime-$GROUP/run.json"
+
+        '
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: results-${{ matrix.group }}
+        path: 'results/.gitkeep
+
+          results/*-${{ matrix.group }}/
+
+          '
+        if-no-files-found: error
+  cloud-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+    - name: Prepare synthetic cloud benchmark record
+      run: 'mkdir -p results/action-runtime-cloud
+
+        printf ''%s\n'' ''cloud fixture'' > results/action-runtime-cloud/run.json
+
+        '
+    - name: Keep the records even if publishing fails
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        name: bench-results-${{ github.run_id }}
+        path: results/
+        if-no-files-found: ignore
+  verify-download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - polyglot-upload
+    - cloud-upload
+    steps:
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+      with:
+        pattern: results-*
+        path: results
+        merge-multiple: true
+    - name: Verify both polyglot group directories and file contents
+      run: 'printf ''%s\n'' core | cmp - results/action-runtime-core/run.json
+
+        printf ''%s\n'' python-variants | cmp - results/action-runtime-python-variants/run.json
+
+        '
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+      with:
+        name: bench-results-${{ github.run_id }}
+        path: ${{ runner.temp }}/results
+      continue-on-error: true
+    - name: Verify Cloud benchmark named artifact and destination
+      run: 'printf ''%s\n'' ''cloud fixture'' | cmp - "$RUNNER_TEMP/results/action-runtime-cloud/run.json"
+
+        '
