@@ -1,0 +1,83 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W4-http-db",
+  "lane": "rust-actix",
+  "commit": "ab3ccdbc1f12bd7f649c98aad646384194fdc82c",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "group": "go-rust-variants",
+  "parent": "rust-axum",
+  "change": "actix-web instead of axum",
+  "runtime": {
+    "language": "rust",
+    "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "framework": "actix-web"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "rps": {
+      "median": 7654.307755510025,
+      "min": 7636.522556147443,
+      "max": 7712.304113631988,
+      "runs": [
+        7712.304113631988,
+        7708.695993753677,
+        7636.522556147443,
+        7654.307755510025,
+        7642.615754566497
+      ]
+    },
+    "p50_ms": {
+      "median": 6.504704,
+      "min": 6.434906,
+      "max": 6.5074570000000005,
+      "runs": [
+        6.434906,
+        6.447317,
+        6.5074570000000005,
+        6.5049280000000005,
+        6.504704
+      ]
+    },
+    "p95_ms": {
+      "median": 7.819108999999999,
+      "min": 7.77644,
+      "max": 7.897321000000001,
+      "runs": [
+        7.808059,
+        7.77644,
+        7.897321000000001,
+        7.819108999999999,
+        7.8619650000000005
+      ]
+    },
+    "p99_ms": {
+      "median": 9.051606,
+      "min": 8.877153999999999,
+      "max": 9.143039,
+      "runs": [
+        9.051606,
+        8.877153999999999,
+        9.143039,
+        8.932513,
+        9.051812
+      ]
+    },
+    "error_rate": 0.0,
+    "peak_rss_mib": 18.01171875
+  }
+}

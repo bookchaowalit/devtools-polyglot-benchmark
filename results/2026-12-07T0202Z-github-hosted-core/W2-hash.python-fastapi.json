@@ -1,0 +1,58 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W2-hash",
+  "lane": "python-fastapi",
+  "commit": "ab3ccdbc1f12bd7f649c98aad646384194fdc82c",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "group": "core",
+  "parent": null,
+  "change": "",
+  "runtime": {
+    "language": "python",
+    "version": "Python 3.12.16",
+    "framework": "fastapi+uvicorn"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "wall_ms": {
+      "median": 79.14240899999925,
+      "min": 79.06692499999224,
+      "max": 79.4105949999988,
+      "runs": [
+        79.14240899999925,
+        79.39243799999929,
+        79.0721629999922,
+        79.4105949999988,
+        79.06692499999224
+      ]
+    },
+    "throughput_mib_s": {
+      "median": 1263.5450609040843,
+      "min": 1259.27780795499,
+      "max": 1264.7513483041084,
+      "runs": [
+        1263.5450609040843,
+        1259.5658039875398,
+        1264.6675670173568,
+        1259.27780795499,
+        1264.7513483041084
+      ]
+    },
+    "peak_rss_mib": 15.15625
+  }
+}
