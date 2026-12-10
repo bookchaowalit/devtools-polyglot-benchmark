@@ -85,6 +85,57 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(seen["late_success"].startswith("python · github runner"), seen)
         self.assertTrue(seen["late_failure"].startswith("python · github runner"), seen)
 
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js to run site/app.js")
+    def test_winners_and_bar_order_come_from_the_run(self):
+        # The winner is the best lane on each workload's headline metric; the margin is the winner's lead over the
+        # runner-up, in percent of the runner-up. Bars and winners rank best first, and failed lanes never rank.
+        out = subprocess.run(
+            ["node", str(Path(__file__).with_name("site_winners.mjs"))],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
+        seen = json.loads(out.stdout.strip().splitlines()[-1])
+        by = {w["workload"]: w for w in seen["winners"]}
+        # lower is better, tie on 80 ms broken by lane name; the failed ruby lane is not ranked
+        self.assertEqual(by["W1-json"]["winner"], "rust-axum")
+        self.assertEqual(by["W1-json"]["runnerUp"], "typescript-fastify")
+        self.assertEqual(by["W1-json"]["margin"], 0)
+        self.assertEqual(
+            by["W1-json"]["ranked"],
+            ["rust-axum", "typescript-fastify", "go-nethttp", "python-fastapi"],
+        )
+        # higher is better: a variant (go-gin) is an entry and beats its parent by 20%
+        self.assertEqual(by["W3-http-read"]["winner"], "go-gin")
+        self.assertEqual(by["W3-http-read"]["runnerUp"], "go-nethttp")
+        self.assertEqual(by["W3-http-read"]["margin"], 20.0)
+        self.assertEqual(
+            by["W3-http-read"]["ranked"],
+            ["go-gin", "go-nethttp", "rust-axum", "python-fastapi"],
+        )
+        # nothing measured, and a single lane with no runner-up
+        self.assertIsNone(by["W2-hash"]["winner"])
+        self.assertEqual(by["W2-hash"]["ranked"], [])
+        self.assertEqual(by["W5-cold-start"]["winner"], "rust-axum")
+        self.assertIsNone(by["W5-cold-start"]["runnerUp"])
+        self.assertIsNone(by["W5-cold-start"]["margin"])
+        # sort direction, tie order, and the language key for unknown languages
+        self.assertEqual(seen["lowerFirst"], ["c", "a", "b"])
+        self.assertEqual(seen["higherFirst"], ["b", "c", "a"])
+        self.assertEqual(seen["delta"], "1.07 ms → 1.00 ms")
+        self.assertEqual(seen["langs"], ["go", "other", "other"])
+
+    def test_every_value_names_its_unit(self):
+        script = (SITE / "app.js").read_text()
+        # every metric definition (WORKLOADS) and every variant row (DELTAS) carries a unit
+        metrics = re.findall(r'\{ key: "[a-z0-9_]+", label: "[^"]+"', script)
+        units = re.findall(r'unit: "[^"]+"', script)
+        self.assertEqual(len(metrics), 11)  # W1 2, W2 2, W3 3, W4 3, W5 1
+        self.assertGreaterEqual(len(units), len(metrics) + 7)  # plus the 7 DELTAS rows
+        self.assertIn("Within 3%", script)
+        self.assertIn("Winners by workload", script)
+
     def test_no_text_below_12px_in_site_css(self):
         css = (SITE / "site.css").read_text()
         sizes = [int(s) for s in re.findall(r"font(?:-size)?:[^;]*?(\d+)px", css)]
