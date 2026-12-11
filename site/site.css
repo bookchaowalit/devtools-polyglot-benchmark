@@ -27,3 +27,26 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-limits { margin: 0; padding-left: 20px; color: var(--ds-muted); font-size: 15px; line-height: 1.6; }
 .pb-limits li + li { margin-top: 6px; }
 @media (max-width: 640px) { .pb-run { flex-basis: 100%; } .pb-record summary { margin-left: 0; } }
+/* Language colours for the bars and the winners. Each is 3:1 or more on its surface (light and dark) and the legend
+   names every one, so the colour is never the only cue. */
+:root { --pb-python: #0071e3; --pb-typescript: #7d3c98; --pb-go: #00796b; --pb-rust: #b45309; --pb-other: #515154; }
+@media (prefers-color-scheme: dark) { :root { --pb-python: #2997ff; --pb-typescript: #c08be0; --pb-go: #4fd1c5; --pb-rust: #ffb36b; --pb-other: #c7c7cc; } }
+.pb-swatch { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--pb-other); vertical-align: middle; }
+.pb-swatch[data-lang="python"], .ds-meter[data-lang="python"] span { background: var(--pb-python); }
+.pb-swatch[data-lang="typescript"], .ds-meter[data-lang="typescript"] span { background: var(--pb-typescript); }
+.pb-swatch[data-lang="go"], .ds-meter[data-lang="go"] span { background: var(--pb-go); }
+.pb-swatch[data-lang="rust"], .ds-meter[data-lang="rust"] span { background: var(--pb-rust); }
+.pb-swatch[data-lang="other"], .ds-meter[data-lang="other"] span { background: var(--pb-other); }
+.pb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--ds-muted); font-size: 14px; }
+.pb-chip { display: inline-flex; align-items: center; }
+/* Narrow phones: each winner stacks (name, then lane and runner-up at full width, then value and margin), so the
+   text column is never squeezed beside the value. Desktop keeps the two-column row. */
+@media (max-width: 480px) {
+  .pb-winners .ds-row, .pb-winners .ds-row:has(> .pb-verdict) { grid-template-columns: minmax(0, 1fr); }
+  .pb-winners .ds-row-value { grid-column: 1; grid-row: auto; }
+  .pb-winners .pb-verdict { justify-content: flex-start; }
+}
+@media (forced-colors: active) {
+  .pb-swatch { forced-color-adjust: none; }
+  .ds-meter[data-lang] span { background: CanvasText; }
+}
