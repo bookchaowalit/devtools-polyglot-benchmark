@@ -85,7 +85,13 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(seen["late_success"].startswith("python · github runner"), seen)
         self.assertTrue(seen["late_failure"].startswith("python · github runner"), seen)
         # A row of jump links leads the results; every link has a section to land on.
-        workloads = ["#w1-json", "#w2-hash", "#w3-http-read", "#w4-http-db", "#w5-cold-start"]
+        workloads = [
+            "#w1-json",
+            "#w2-hash",
+            "#w3-http-read",
+            "#w4-http-db",
+            "#w5-cold-start",
+        ]
         self.assertEqual(seen["toc_first"], "nav")
         self.assertEqual(seen["toc"], workloads)
         self.assertEqual(["#" + i for i in seen["section_ids"]], workloads)
