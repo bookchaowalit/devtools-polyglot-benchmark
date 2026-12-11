@@ -1,7 +1,10 @@
 /* Polyglot Benchmark Lab on the Dashboard shell (dashboard-shell.css is a byte-identical copy). */
 @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
-:root { --font-geist-sans: "Geist"; --pb-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+:root { --font-geist-sans: "Geist"; --pb-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pb-display: "Barlow Condensed", "Arial Narrow", sans-serif-condensed, sans-serif; }
 html, body { margin: 0; background: var(--ds-bg); }
 
 .pb-run { flex: 0 1 380px; min-width: 0; max-width: 100%; }
@@ -30,7 +33,7 @@ html, body { margin: 0; background: var(--ds-bg); }
 @media (max-width: 640px) { .pb-run { flex-basis: 100%; } .pb-record summary { margin-left: 0; } }
 /* Language colours for the bars and the winners. Each is 3:1 or more on its surface (light and dark) and the legend
    names every one, so the colour is never the only cue. */
-:root { --pb-python: #2997ff; --pb-typescript: #c08be0; --pb-go: #4fd1c5; --pb-rust: #ffb36b; --pb-other: #c7c7cc; }
+:root { --pb-python: #1a5fb4; --pb-typescript: #8340a8; --pb-go: #00695f; --pb-rust: #b8460c; --pb-other: #5f6670; }
 .pb-swatch { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--pb-other); vertical-align: middle; }
 .pb-swatch[data-lang="python"], .ds-meter[data-lang="python"] span { background: var(--pb-python); }
 .pb-swatch[data-lang="typescript"], .ds-meter[data-lang="typescript"] span { background: var(--pb-typescript); }
@@ -60,49 +63,85 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-cards > section[id] { scroll-margin-top: 52px; }
 
 /*
- * Race lanes (2026-12-11, DESIGN.md): the page's own look on top of the shell. One dark slate theme in light and dark
- * alike, JetBrains Mono for headings, lane names and numbers (Geist for running text), each language its fixed colour.
- * Signatures: dashed lane stripes run along every bar's track, and a finish-line checker marks each winner row.
- * Contrast: --ds-fg on bg 15.3:1, on surface 13.6:1; --ds-muted on bg 8.6:1, on surface 7.6:1; links 8.6:1 on surface;
- * bars on their track: Python 4.2:1, TypeScript 4.8:1, Go 6.8:1, Rust 7.1:1, other 7.5:1 (graphics need 3:1);
- * field edges 5.1:1; focus ring (#ffd166) 12.5:1 on bg.
+ * Stadium (2026-12-11, round 2, DESIGN.md): a bright athletics stadium in daylight, one light theme in light and dark
+ * alike. The top bar is the clay running track with white lane lines and a stadium-oval mark; the page is the white
+ * infield; every results panel starts with a strip of track; bars run in pale clay lanes; the footer is the mown
+ * grass infield. Barlow Condensed (bold italic caps, like stadium boards) for the brand and headings, JetBrains Mono
+ * for lane names and numbers, Geist for running text. Each language keeps one colour, now dark enough for daylight.
+ * Contrast: --ds-fg on bg 15.9:1, on surface 16.9:1; --ds-muted on bg 6.6:1, on surface 7.0:1; links (--ds-accent) 7.0:1
+ * on surface; white on the clay track 6.1:1, tagline #ffe4da on clay 5.0:1; white on the grass 6.4:1 / 5.5:1 (both
+ * stripes); bars on their pale lane: Python 5.8:1, TypeScript 6.1:1, Go 6.0:1, Rust 4.5:1, other 5.0:1 (graphics need 3:1);
+ * field edges 4.6:1; focus ring 7.0:1 on bg.
  */
 :root {
-  --ds-bg: #12171d; --ds-surface: #1b222b; --ds-fg: #e8edf3; --ds-muted: #a9b4c2; --ds-line: #2f3946;
-  --ds-hover: rgb(255 255 255 / 6%); --ds-selected: #252e3a; --ds-accent: #7cc4ff; --ds-chart: #7cc4ff;
-  --ds-chart-fill: rgb(124 196 255 / 14%); --ds-focus: #ffd166; --ds-on-accent: #12171d; --ds-field-line: #8592a3;
-  --ds-chart-grid: #8592a3; --ds-meter-track-selected: #2b3440;
-  --ds-green: #30d158; --ds-green-bg: #0f2e18; --ds-amber: #ffd60a; --ds-amber-bg: #3a2e00;
-  --ds-grey: #c7c7cc; --ds-grey-bg: #2c2c2e; --ds-red: #ff8a80; --ds-red-bg: #3b1513;
-  --ds-shadow: none; --pb-track: #2b3440; --pb-stripe: rgb(232 237 243 / 45%);
-  color-scheme: dark;
+  --ds-bg: #f2f5f0; --ds-surface: #ffffff; --ds-fg: #13201a; --ds-muted: #46564c; --ds-line: #d3dcd0;
+  --ds-hover: rgb(19 32 26 / 6%); --ds-selected: #e6ece3; --ds-accent: #9a2f1a; --ds-chart: #9a2f1a;
+  --ds-chart-fill: rgb(154 47 26 / 10%); --ds-focus: #9a2f1a; --ds-on-accent: #ffffff; --ds-field-line: #6f7d73;
+  --ds-chart-grid: #6f7d73; --ds-meter-track-selected: #ffffff;
+  --ds-green: #136c2e; --ds-green-bg: #e3f5e8; --ds-amber: #8a5300; --ds-amber-bg: #fdf0d5;
+  --ds-grey: #4b5250; --ds-grey-bg: #e9ede7; --ds-red: #b3261e; --ds-red-bg: #fde8e6;
+  --ds-shadow: none;
+  --pb-clay: #b0412b; --pb-clay-deep: #8a2f1d; --pb-clay-pale: #f7e6de; --pb-lane-line: #ffffff;
+  --pb-grass: #2c6a3a; --pb-grass-2: #34773f;
+  color-scheme: light;
 }
-/* The top bar ends in a start line painted in the four language colours. */
-.ds-top { border-bottom: 0; background:
-  linear-gradient(90deg, var(--pb-python) 0 25%, var(--pb-typescript) 25% 50%, var(--pb-go) 50% 75%, var(--pb-rust) 75%) bottom / 100% 3px no-repeat,
-  color-mix(in srgb, var(--ds-bg) 94%, transparent); }
-.ds-brand, .ds-head h1, .ds-panel-head h2, .pb-metric, .pb-variant h3 { font-family: var(--pb-mono); letter-spacing: -.01em; }
-.ds-brand { font-size: 16px; font-weight: 700; }
-.ds-head h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
-.ds-panel-head h2 { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.ds-panel { border-radius: 4px; border-top: 3px solid var(--ds-line); }
-.ds-callout, .ds-row, .pb-toc a, .pb-record pre { border-radius: 4px; }
-.ds-pill { border-radius: 3px; font-family: var(--pb-mono); font-size: 12px; }
+
+/* Top bar: the running track. Clay, three white lane lines under the brand row, nav as a white start-line plate. */
+.ds-top { border-bottom: 0; padding-bottom: 22px; color: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; background:
+  linear-gradient(#ffffff, #ffffff) 0 calc(100% - 16px) / 100% 2px no-repeat,
+  linear-gradient(#ffffff, #ffffff) 0 calc(100% - 9px) / 100% 2px no-repeat,
+  linear-gradient(#ffffff, #ffffff) 0 calc(100% - 2px) / 100% 2px no-repeat,
+  var(--pb-clay); }
+.ds-brand { align-items: center; gap: 2px 12px; font-family: var(--pb-display); font-size: 26px; font-style: italic; font-weight: 800; letter-spacing: .01em; line-height: 1; text-transform: uppercase; }
+.ds-brand small { color: #ffe4da; font-family: var(--pb-mono); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: .04em; text-transform: none; }
+.pb-mark { flex: none; width: 44px; height: 26px; }
+.ds-top nav a { min-height: 44px; padding: 0 14px; border: 2px solid #ffffff; border-radius: 2px; color: #ffffff; font-family: var(--pb-display); font-size: 17px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ds-top nav a:hover { background: #ffffff; color: var(--pb-clay-deep); }
+.ds-top :focus-visible { outline-color: #ffffff; }
+
+/* Board type for the page and panel titles. */
+.ds-head h1 { font-family: var(--pb-display); font-size: clamp(36px, 6vw, 64px); font-style: italic; font-weight: 800; letter-spacing: 0; line-height: .95; text-transform: uppercase; }
+.ds-panel-head h2 { font-family: var(--pb-display); font-size: 24px; font-style: italic; font-weight: 800; letter-spacing: .01em; line-height: 1.05; text-transform: uppercase; }
+.pb-metric { font-family: var(--pb-display); font-size: 19px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.pb-variant h3 { font-family: var(--pb-mono); }
+.ds-row-value, .pb-lane { font-family: var(--pb-mono); }
 .ds-row-value, .ds-row-detail, .ds-field-row b { font-variant-numeric: tabular-nums; }
-.ds-row-value { font-family: var(--pb-mono); }
-.ds-input { border-radius: 4px; }
-/* Lane stripes: each bar runs in its own lane, a dark track with dashed white lines on both edges. */
-.ds-meter { height: 14px; padding: 3px 0; border-radius: 0; overflow: hidden; background:
-  repeating-linear-gradient(90deg, var(--pb-stripe) 0 12px, transparent 12px 22px) top / 100% 2px no-repeat,
-  repeating-linear-gradient(90deg, var(--pb-stripe) 0 12px, transparent 12px 22px) bottom / 100% 2px no-repeat,
-  var(--pb-track); }
-.ds-meter span { border-radius: 0 4px 4px 0; }
-/* Finish line: a two-square-wide checker flag strip at the start of each winner row. */
+.ds-pill { border-radius: 2px; font-family: var(--pb-mono); font-size: 12px; }
+.ds-callout, .ds-row, .pb-record pre, .ds-input { border-radius: 2px; }
+
+/* Panels: white infield boards, each starting with a strip of clay track and its white lane lines. */
+.ds-panel { position: relative; padding-top: 34px; border: 1px solid var(--ds-line); border-radius: 2px; overflow: hidden; }
+.ds-panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background:
+  linear-gradient(#ffffff, #ffffff) 0 4px / 100% 1px no-repeat, linear-gradient(#ffffff, #ffffff) 0 9px / 100% 1px no-repeat,
+  linear-gradient(90deg, #ffffff 0 4px, transparent 4px) 18px 0 / 4px 100% no-repeat, var(--pb-clay); }
+
+/* Jump links: lane plates with the clay edge on the left. */
+.pb-toc { background: color-mix(in srgb, var(--ds-bg) 94%, transparent); }
+.pb-toc a { border: 1px solid var(--ds-line); border-left: 6px solid var(--pb-clay); border-radius: 2px; background: var(--ds-surface); color: var(--ds-fg); font-family: var(--pb-display); font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pb-toc a:hover { background: var(--pb-clay-pale); }
+
+/* Lanes: every bar runs in a pale clay lane with white lane lines along both edges. */
+.ds-meter { height: 16px; padding: 3px 0; border-radius: 0; overflow: hidden; background:
+  linear-gradient(var(--pb-lane-line), var(--pb-lane-line)) top / 100% 2px no-repeat,
+  linear-gradient(var(--pb-lane-line), var(--pb-lane-line)) bottom / 100% 2px no-repeat,
+  var(--pb-clay-pale); box-shadow: inset 0 0 0 1px #e9c9bc; }
+.ds-meter span { border-radius: 0; }
+
+/* Finish line: a chequered flag strip at the start of each winner row. */
 .pb-winners .ds-row { position: relative; padding-left: 36px; }
 .pb-winners .ds-row::before { content: ""; position: absolute; left: 10px; top: 10px; bottom: 10px; width: 14px;
-  background: repeating-conic-gradient(var(--ds-fg) 0 25%, var(--ds-bg) 0 50%) 0 0 / 14px 14px; border: 1px solid var(--ds-field-line); }
+  background: repeating-conic-gradient(var(--ds-fg) 0 25%, #ffffff 0 50%) 0 0 / 14px 14px; border: 1px solid var(--ds-fg); }
+
+/* Footer: the mown grass infield, stripes and a white touch line, links in white. */
+.ds-foot { width: 100%; margin: 48px 0 0; padding: 26px max(clamp(16px, 4vw, 32px), calc((100% - 1120px) / 2 + 32px)) 34px; border-top: 4px solid #ffffff; gap: 6px 22px;
+  box-shadow: 0 -10px 0 var(--pb-clay); background: repeating-linear-gradient(90deg, var(--pb-grass) 0 80px, var(--pb-grass-2) 80px 160px); }
+.ds-foot a { color: #ffffff; font-family: var(--pb-display); font-size: 18px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.ds-foot a:hover { color: #ffffff; text-decoration: underline; text-decoration-thickness: 2px; }
+.ds-foot :focus-visible { outline-color: #ffffff; }
+
 @media (forced-colors: active) {
-  .ds-meter { background: Canvas; }
+  .ds-meter { background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+  .ds-panel::before { forced-color-adjust: none; }
   .pb-winners .ds-row::before { forced-color-adjust: none; background: repeating-conic-gradient(CanvasText 0 25%, Canvas 0 50%) 0 0 / 14px 14px; }
 }
-@media (max-width: 560px) { .ds-brand { font-size: 14px; } .ds-top nav a { padding: 0 6px; } }
+@media (max-width: 560px) { .ds-brand { font-size: 21px; } .pb-mark { width: 36px; height: 22px; } .ds-top nav a { padding: 0 10px; } }
