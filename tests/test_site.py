@@ -84,6 +84,18 @@ class SiteTest(unittest.TestCase):
         seen = json.loads(out.stdout.strip().splitlines()[-1])
         self.assertTrue(seen["late_success"].startswith("python · github runner"), seen)
         self.assertTrue(seen["late_failure"].startswith("python · github runner"), seen)
+        # A row of jump links leads the results; every link has a section to land on.
+        workloads = [
+            "#w1-json",
+            "#w2-hash",
+            "#w3-http-read",
+            "#w4-http-db",
+            "#w5-cold-start",
+        ]
+        self.assertEqual(seen["toc_first"], "nav")
+        self.assertEqual(seen["toc"], workloads)
+        self.assertEqual(["#" + i for i in seen["section_ids"]], workloads)
+        self.assertEqual(seen["toc_with_variants"], ["#variants"] + workloads)
 
     @unittest.skipUnless(shutil.which("node"), "needs Node.js to run site/app.js")
     def test_winners_and_bar_order_come_from_the_run(self):

@@ -38,6 +38,12 @@ await tick(); await tick();
 settle("data/runs/ts.json", true, record("typescript"));    // the stale answer arrives last
 await tick(); await tick();
 out.late_success = nodes.status.textContent;
+// The jump links come first in the cards and point at sections that exist; Variants only when the run has variants.
+const hrefs = (nav) => nav.children[0].children.map((li) => li.children[0].href);
+out.toc_first = nodes.cards.children[0].tag;
+out.toc = hrefs(nodes.cards.children[0]);
+out.section_ids = nodes.cards.children.filter((c) => c.tag === "section" && c.id).map((c) => c.id);
+out.toc_with_variants = hrefs(ctx.PB.renderJumpLinks(true));
 nodes.run.value = "2"; nodes.run.dispatch("change");       // pick go, then python again before go answers
 nodes.run.value = "1"; nodes.run.dispatch("change");
 settle("data/runs/py.json", true, record("python"));
