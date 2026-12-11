@@ -50,3 +50,11 @@ html, body { margin: 0; background: var(--ds-bg); }
   .pb-swatch { forced-color-adjust: none; }
   .ds-meter[data-lang] span { background: CanvasText; }
 }
+/* Jump links to each section. They stick under the top bar; on a phone the row scrolls sideways instead of wrapping
+   onto several lines. Sections add the link row's height to the shell's scroll padding, so a jump lands below both bars. */
+.pb-toc { position: sticky; top: var(--ds-top-height, 52px); z-index: 20; margin: 0 calc(-1 * clamp(16px, 4vw, 32px)); padding: 6px clamp(16px, 4vw, 32px); background: color-mix(in srgb, var(--ds-bg) 92%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--ds-line); }
+.pb-toc ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.pb-toc li { flex: none; }
+.pb-toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--ds-line); border-radius: 980px; color: var(--ds-accent); font-size: 14px; white-space: nowrap; text-decoration: none; }
+.pb-toc a:hover { background: var(--ds-hover); }
+.pb-cards > section[id] { scroll-margin-top: 52px; }

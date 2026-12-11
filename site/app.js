@@ -11,21 +11,21 @@
 })();
 (function () {
   const WORKLOADS = [
-    { id: "W1-json", title: "W1 · JSON transform", what: "Parse 10,000 records, aggregate, sort, serialize. Each run is a fresh process.",
+    { id: "W1-json", short: "W1 JSON", title: "W1 · JSON transform", what: "Parse 10,000 records, aggregate, sort, serialize. Each run is a fresh process.",
       metrics: [{ key: "wall_ms", label: "Wall time (ms) — lower is better", unit: "ms", higher: false, fmt: (v) => v.toFixed(1) },
                 { key: "peak_rss_mib", label: "Peak RSS (MiB) — lower is better", unit: "MiB", higher: false, fmt: (v) => v.toFixed(1), single: true }] },
-    { id: "W2-hash", title: "W2 · SHA-256 of 100 MiB", what: "Stream a file in 1 MiB chunks and hash it.",
+    { id: "W2-hash", short: "W2 Hash", title: "W2 · SHA-256 of 100 MiB", what: "Stream a file in 1 MiB chunks and hash it.",
       metrics: [{ key: "throughput_mib_s", label: "Throughput (MiB/s) — higher is better", unit: "MiB/s", higher: true, fmt: (v) => v.toFixed(0) },
                 { key: "peak_rss_mib", label: "Peak RSS (MiB) — lower is better", unit: "MiB", higher: false, fmt: (v) => v.toFixed(1), single: true }] },
-    { id: "W3-http-read", title: "W3 · HTTP read", what: "GET /items/{id} from an in-memory store, 50 concurrent connections.",
+    { id: "W3-http-read", short: "W3 HTTP read", title: "W3 · HTTP read", what: "GET /items/{id} from an in-memory store, 50 concurrent connections.",
       metrics: [{ key: "rps", label: "Requests per second — higher is better", unit: "req/s", higher: true, fmt: (v) => Math.round(v).toLocaleString("en-US") },
                 { key: "p95_ms", label: "p95 latency (ms) — lower is better", unit: "ms", higher: false, fmt: (v) => v.toFixed(2) },
                 { key: "peak_rss_mib", label: "Server peak RSS (MiB) — lower is better", unit: "MiB", higher: false, fmt: (v) => v.toFixed(1), single: true }] },
-    { id: "W4-http-db", title: "W4 · HTTP + PostgreSQL", what: "GET /db/items?after={id}&limit=50 — one indexed query per request, pool of 10 connections, 50 concurrent connections.",
+    { id: "W4-http-db", short: "W4 HTTP + DB", title: "W4 · HTTP + PostgreSQL", what: "GET /db/items?after={id}&limit=50 — one indexed query per request, pool of 10 connections, 50 concurrent connections.",
       metrics: [{ key: "rps", label: "Requests per second — higher is better", unit: "req/s", higher: true, fmt: (v) => Math.round(v).toLocaleString("en-US") },
                 { key: "p95_ms", label: "p95 latency (ms) — lower is better", unit: "ms", higher: false, fmt: (v) => v.toFixed(2) },
                 { key: "peak_rss_mib", label: "Server peak RSS (MiB) — lower is better", unit: "MiB", higher: false, fmt: (v) => v.toFixed(1), single: true }] },
-    { id: "W5-cold-start", title: "W5 · Cold start", what: "Process start to first 200 on /health. This matters for services that sleep when idle.",
+    { id: "W5-cold-start", short: "W5 Cold start", title: "W5 · Cold start", what: "Process start to first 200 on /health. This matters for services that sleep when idle.",
       metrics: [{ key: "ready_ms", label: "Time to ready (ms) — lower is better", unit: "ms", higher: false, fmt: (v) => v.toFixed(0) }] },
   ];
   // The first metric of each workload is its headline: the one the winners summary ranks.
@@ -104,8 +104,9 @@
     return `${a.toFixed(2)} ${d.unit} → ${b.toFixed(2)} ${d.unit}`;
   }
 
-  function panel(title, what) {
+  function panel(title, what, id) {
     const section = el("section", { className: "ds-panel" });
+    if (id) section.id = id;
     const head = el("div", { className: "ds-panel-head" });
     const box = el("div");
     box.append(el("h2", {}, title));
@@ -119,7 +120,7 @@
     const byLane = new Map(run.results.filter((r) => r.parent).map((r) => [r.lane, r]));
     const variants = (run.lanes || [...byLane.keys()]).filter((l) => byLane.has(l)).map((l) => byLane.get(l));
     if (!variants.length) return null;
-    const card = panel("Variants vs parent", "Each variant changes one thing and runs on the same machine as its parent. Changes under 3% are within run-to-run noise and marked “same”.");
+    const card = panel("Variants vs parent", "Each variant changes one thing and runs on the same machine as its parent. Changes under 3% are within run-to-run noise and marked “same”.", "variants");
     for (const v of variants) {
       const block = el("div", { className: "pb-variant" });
       const name = el("h3", { className: "pb-lane" }, v.lane);
@@ -190,6 +191,25 @@
     return card;
   }
 
+  /** Section id for a workload, e.g. "w1-json", so each one can be linked to. */
+  const sectionId = (w) => w.id.toLowerCase();
+
+  /** Jump links to the sections this run shows: Variants (when the run has any), then W1–W5. Sticks under the top bar. */
+  function renderJumpLinks(hasVariants) {
+    const nav = el("nav", { className: "pb-toc" });
+    nav.setAttribute("aria-label", "Jump to section");
+    const list = el("ul");
+    const links = (hasVariants ? [{ href: "#variants", text: "Variants" }] : [])
+      .concat(WORKLOADS.map((w) => ({ href: `#${sectionId(w)}`, text: w.short })));
+    for (const l of links) {
+      const li = el("li");
+      li.append(el("a", { href: l.href }, l.text));
+      list.append(li);
+    }
+    nav.append(list);
+    return nav;
+  }
+
   function renderRun(run) {
     const cards = document.getElementById("cards");
     cards.replaceChildren();
@@ -197,13 +217,13 @@
     const status = document.getElementById("status");
     status.replaceChildren(el("strong", {}, `${run.group || "core"} · ${r.kind} runner`),
       el("span", {}, `${r.cpu_model || r.machine} · ${r.vcpu} vCPU · commit ${run.commit.slice(0, 7)} · ${run.settings.repeats} repeats · load generator ${run.load_generator}`));
-    cards.append(renderLegend(run), renderWinners(run));
     const variants = renderVariants(run);
+    cards.append(renderJumpLinks(Boolean(variants)), renderLegend(run), renderWinners(run));
     if (variants) cards.append(variants);
 
     for (const w of WORKLOADS) {
       const rows = run.results.filter((x) => x.workload === w.id);
-      const card = panel(w.title, w.what);
+      const card = panel(w.title, w.what, sectionId(w));
       if (!rows.length) { card.append(el("p", { className: "pb-empty" }, "Not measured in this run.")); cards.append(card); continue; }
       for (const m of w.metrics) {
         card.append(el("h3", { className: "pb-metric" }, m.label));
@@ -279,6 +299,6 @@
     }
   }
 
-  window.PB = { verdict, rankRows, winnersOf, formatDelta, langKey };
+  window.PB = { verdict, rankRows, winnersOf, formatDelta, langKey, renderJumpLinks };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
