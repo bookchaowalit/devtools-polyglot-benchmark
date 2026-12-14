@@ -1,0 +1,58 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W2-hash",
+  "lane": "typescript-fastify",
+  "commit": "41270c83a13e3eb1349665ae41da510050a45456",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "group": "typescript-variants",
+  "parent": null,
+  "change": "",
+  "runtime": {
+    "language": "typescript",
+    "version": "v22.23.5",
+    "framework": "fastify"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "wall_ms": {
+      "median": 95.02448500001037,
+      "min": 94.01078899998083,
+      "max": 95.62733399999956,
+      "runs": [
+        95.62733399999956,
+        94.83718900000326,
+        95.02448500001037,
+        94.01078899998083,
+        95.24197499999332
+      ]
+    },
+    "throughput_mib_s": {
+      "median": 1052.3603469146829,
+      "min": 1045.7261100680737,
+      "max": 1063.70769848576,
+      "runs": [
+        1045.7261100680737,
+        1054.4386759501756,
+        1052.3603469146829,
+        1063.70769848576,
+        1049.9572273675237
+      ]
+    },
+    "peak_rss_mib": 46.65625
+  }
+}
