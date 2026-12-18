@@ -10,7 +10,9 @@ shares nothing at a glance with those two: light page, clay and grass, condensed
 
 Structure and behaviour come from the shared Dashboard shell (`site/dashboard-shell.css`, byte-identical copy,
 see `site/DASHBOARD.md`); the look is the block at the end of `site/site.css`, which overrides the `--ds-*`
-tokens. One light theme in light and dark alike (`color-scheme: light`): the stadium is a daylight place.
+tokens. Daylight is the main theme; visitors who prefer dark get the same stadium at night (`prefers-color-scheme: dark`:
+dark infield `#0e1512` / `#18211c`, text `#eef3ee` 16.5:1, links `#ff9b82` 8.1:1, lighter bar colours 6.2:1 or more on the
+dark lane `#2b1c17`). The clay track and the grass keep their colours in both.
 
 ## Fonts
 

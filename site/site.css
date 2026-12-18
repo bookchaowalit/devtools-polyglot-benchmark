@@ -63,8 +63,8 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-cards > section[id] { scroll-margin-top: 52px; }
 
 /*
- * Stadium (2026-12-11, round 2, DESIGN.md): a bright athletics stadium in daylight, one light theme in light and dark
- * alike. The top bar is the clay running track with white lane lines and a stadium-oval mark; the page is the white
+ * Stadium (2026-12-11, round 2, DESIGN.md): a bright athletics stadium in daylight; visitors who prefer dark get the same
+ * stadium at night (dark block after the light palette). The top bar is the clay running track with white lane lines and a stadium-oval mark; the page is the white
  * infield; every results panel starts with a strip of track; bars run in pale clay lanes; the footer is the mown
  * grass infield. Barlow Condensed (bold italic caps, like stadium boards) for the brand and headings, JetBrains Mono
  * for lane names and numbers, Geist for running text. Each language keeps one colour, now dark enough for daylight.
@@ -72,6 +72,8 @@ html, body { margin: 0; background: var(--ds-bg); }
  * on surface; white on the clay track 6.1:1, tagline #ffe4da on clay 5.0:1; white on the grass 6.4:1 / 5.5:1 (both
  * stripes); bars on their pale lane: Python 5.8:1, TypeScript 6.1:1, Go 6.0:1, Rust 4.5:1, other 5.0:1 (graphics need 3:1);
  * field edges 4.6:1; focus ring 7.0:1 on bg.
+ * Night: --ds-fg on bg 16.5:1, on surface 14.7:1; --ds-muted 8.9:1 / 8.0:1; links 8.1:1 on surface, 9.0:1 on bg;
+ * bars on their dark lane 6.2:1 or more, on the selected track 4.1:1 or more; field edges 5.6:1. Track and grass keep their colours.
  */
 :root {
   --ds-bg: #f2f5f0; --ds-surface: #ffffff; --ds-fg: #13201a; --ds-muted: #46564c; --ds-line: #d3dcd0;
@@ -81,9 +83,22 @@ html, body { margin: 0; background: var(--ds-bg); }
   --ds-green: #136c2e; --ds-green-bg: #e3f5e8; --ds-amber: #8a5300; --ds-amber-bg: #fdf0d5;
   --ds-grey: #4b5250; --ds-grey-bg: #e9ede7; --ds-red: #b3261e; --ds-red-bg: #fde8e6;
   --ds-shadow: none;
-  --pb-clay: #b0412b; --pb-clay-deep: #8a2f1d; --pb-clay-pale: #f7e6de; --pb-lane-line: #ffffff;
+  --pb-clay: #b0412b; --pb-clay-deep: #8a2f1d; --pb-clay-pale: #f7e6de; --pb-lane-line: #ffffff; --pb-lane-edge: #e9c9bc; --pb-flag-light: #ffffff; --pb-flag-dark: #13201a;
   --pb-grass: #2c6a3a; --pb-grass-2: #34773f;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+/* Night stadium: the same track and grass under floodlights, for visitors who prefer dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ds-bg: #0e1512; --ds-surface: #18211c; --ds-fg: #eef3ee; --ds-muted: #a9b8ad; --ds-line: #33413a;
+    --ds-hover: rgb(255 255 255 / 7%); --ds-selected: #243029; --ds-accent: #ff9b82; --ds-chart: #ff9b82;
+    --ds-chart-fill: rgb(255 155 130 / 16%); --ds-focus: #ff9b82; --ds-on-accent: #1a0a06; --ds-field-line: #8a9a8f;
+    --ds-chart-grid: #8a9a8f; --ds-meter-track-selected: #33413a;
+    --ds-green: #30d158; --ds-green-bg: #0f2e18; --ds-amber: #ffd60a; --ds-amber-bg: #3a2e00;
+    --ds-grey: #c7c7cc; --ds-grey-bg: #2a322d; --ds-red: #ff8a80; --ds-red-bg: #3b1513;
+    --pb-clay-pale: #2b1c17; --pb-lane-line: #5b4138; --pb-lane-edge: #4a342c; --pb-flag-light: #eef3ee; --pb-flag-dark: #0e1512;
+    --pb-python: #4da3ff; --pb-typescript: #c08be0; --pb-go: #4fd1c5; --pb-rust: #ffb36b; --pb-other: #c7c7cc;
+  }
 }
 
 /* Top bar: the running track. Clay, three white lane lines under the brand row, nav as a white start-line plate. */
@@ -124,13 +139,13 @@ html, body { margin: 0; background: var(--ds-bg); }
 .ds-meter { height: 16px; padding: 3px 0; border-radius: 0; overflow: hidden; background:
   linear-gradient(var(--pb-lane-line), var(--pb-lane-line)) top / 100% 2px no-repeat,
   linear-gradient(var(--pb-lane-line), var(--pb-lane-line)) bottom / 100% 2px no-repeat,
-  var(--pb-clay-pale); box-shadow: inset 0 0 0 1px #e9c9bc; }
+  var(--pb-clay-pale); box-shadow: inset 0 0 0 1px var(--pb-lane-edge); }
 .ds-meter span { border-radius: 0; }
 
 /* Finish line: a chequered flag strip at the start of each winner row. */
 .pb-winners .ds-row { position: relative; padding-left: 36px; }
 .pb-winners .ds-row::before { content: ""; position: absolute; left: 10px; top: 10px; bottom: 10px; width: 14px;
-  background: repeating-conic-gradient(var(--ds-fg) 0 25%, #ffffff 0 50%) 0 0 / 14px 14px; border: 1px solid var(--ds-fg); }
+  background: repeating-conic-gradient(var(--pb-flag-dark) 0 25%, var(--pb-flag-light) 0 50%) 0 0 / 14px 14px; border: 1px solid var(--ds-fg); }
 
 /* Footer: the mown grass infield, stripes and a white touch line, links in white. */
 .ds-foot { width: 100%; margin: 48px 0 0; padding: 26px max(clamp(16px, 4vw, 32px), calc((100% - 1120px) / 2 + 32px)) 34px; border-top: 4px solid #ffffff; gap: 6px 22px;
