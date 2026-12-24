@@ -122,9 +122,11 @@
     if (!variants.length) return null;
     const card = panel("Variants vs parent", "Each variant changes one thing and runs on the same machine as its parent. Changes under 3% are within run-to-run noise and marked “same”.", "variants");
     for (const v of variants) {
-      const block = el("div", { className: "pb-variant" });
-      const name = el("h3", { className: "pb-lane" }, v.lane);
-      block.append(name, el("p", {}, `${v.change || "One change"} · against ${v.parent}`));
+      const block = el("details", { className: "pb-variant" });
+      const head = el("summary");
+      const tally = { better: 0, worse: 0, same: 0 };
+      head.append(el("h3", { className: "pb-lane" }, v.lane));
+      block.append(head);
       const list = el("ul", { className: "ds-rows" });
       for (const d of DELTAS) {
         const a = metricOf(run, v.parent, d), b = metricOf(run, v.lane, d);
@@ -134,12 +136,15 @@
           row.append(el("span", { className: "ds-row-detail" }, "Not measured for both lanes"), el("span", { className: "ds-row-value" }, "—"));
         } else {
           const r = verdict(a, b, d.higher);
+          tally[r.word] += 1;
           const value = el("span", { className: "ds-row-value pb-verdict" }, `${r.pct > 0 ? "+" : ""}${r.pct.toFixed(0)}% `);
           value.append(pill(r.tone, r.word));
           row.append(el("span", { className: "ds-row-detail" }, formatDelta(d, a, b)), value);
         }
         list.append(row);
       }
+      const counts = Object.keys(tally).filter((word) => tally[word]).map((word) => `${tally[word]} ${word}`).join(", ");
+      head.append(el("p", {}, `${v.change || "One change"} · against ${v.parent}${counts ? ` · ${counts}` : ""}`));
       block.append(list);
       card.append(block);
     }
@@ -225,8 +230,16 @@
       const rows = run.results.filter((x) => x.workload === w.id);
       const card = panel(w.title, w.what, sectionId(w));
       if (!rows.length) { card.append(el("p", { className: "pb-empty" }, "Not measured in this run.")); cards.append(card); continue; }
+      // The headline metric stays open; the others fold, so the page reads as an overview first.
+      const [, ...others] = w.metrics;
+      let more = null;
+      if (others.length) {
+        more = el("details", { className: "pb-more" });
+        more.append(el("summary", {}, `More: ${others.map((m) => m.label.split(" — ")[0]).join(", ")}`));
+      }
       for (const m of w.metrics) {
-        card.append(el("h3", { className: "pb-metric" }, m.label));
+        const target = m === w.metrics[0] ? card : more;
+        target.append(el("h3", { className: "pb-metric" }, m.label));
         // Best first. For a lower-is-better metric the best lane has the shortest bar, so read each list from the top.
         const vals = rankRows(rows.filter((x) => x.metrics).map((x) => {
           const v = x.metrics[m.key];
@@ -248,9 +261,10 @@
             el("span", { className: "ds-row-value" }, m.fmt(x.v)), meter);
           list.append(row);
         }
-        card.append(list);
+        target.append(list);
         for (const x of rows.filter((y) => !y.metrics)) card.append(el("p", { className: "pb-empty" }, `${x.lane}: failed the contract, so it was not measured.`));
       }
+      if (more) card.append(more);
       const d = el("details", { className: "pb-record" });
       const pre = el("pre", {}, JSON.stringify(rows.map((x) => ({ lane: x.lane, runtime: x.runtime, contract_passed: x.contract_passed, metrics: x.metrics })), null, 2));
       pre.tabIndex = 0;
