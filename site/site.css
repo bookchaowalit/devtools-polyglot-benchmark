@@ -24,6 +24,13 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-record summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-left: -12px; border-radius: 980px; color: var(--ds-accent); font-size: 15px; cursor: pointer; }
 .pb-record summary:hover { background: var(--ds-hover); }
 .pb-record pre { max-height: 360px; margin: 8px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--ds-line); border-radius: 12px; background: var(--ds-bg); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* Folded parts: a workload's further metrics, and each variant's table. The summary says what is inside. */
+.pb-more > summary { min-height: 44px; padding: 10px 0; color: var(--ds-accent); font-size: 15px; cursor: pointer; }
+.pb-more > summary:hover { text-decoration: underline; }
+.pb-variant > summary { min-height: 44px; padding: 6px 0; cursor: pointer; }
+.pb-variant > summary h3, .pb-variant > summary p { display: inline; }
+.pb-variant > summary p { display: block; margin: 2px 0 0; }
+.pb-variant + .pb-variant { margin-top: 8px; padding-top: 8px; }
 .pb-limits { margin: 0; padding-left: 20px; color: var(--ds-muted); font-size: 15px; line-height: 1.6; }
 .pb-limits li + li { margin-top: 6px; }
 @media (max-width: 640px) { .pb-run { flex-basis: 100%; } .pb-record summary { margin-left: 0; } }
@@ -55,6 +62,6 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-toc { position: sticky; top: var(--ds-top-height, 52px); z-index: 20; margin: 0 calc(-1 * clamp(16px, 4vw, 32px)); padding: 6px clamp(16px, 4vw, 32px); background: color-mix(in srgb, var(--ds-bg) 92%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--ds-line); }
 .pb-toc ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
 .pb-toc li { flex: none; }
-.pb-toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--ds-line); border-radius: 980px; color: var(--ds-accent); font-size: 14px; white-space: nowrap; text-decoration: none; }
+.pb-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--ds-line); border-radius: 980px; color: var(--ds-accent); font-size: 14px; white-space: nowrap; text-decoration: none; }
 .pb-toc a:hover { background: var(--ds-hover); }
 .pb-cards > section[id] { scroll-margin-top: 52px; }
