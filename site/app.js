@@ -218,6 +218,7 @@
   function renderRun(run) {
     const cards = document.getElementById("cards");
     cards.replaceChildren();
+    delete cards.dataset.loading;
     const r = run.runner;
     const status = document.getElementById("status");
     status.replaceChildren(el("strong", {}, `${run.group || "core"} · ${r.kind} runner`),
@@ -274,9 +275,12 @@
     }
   }
 
-  function showMessage(title, text) {
+  function showMessage(title, text, loading = false) {
     document.getElementById("status").replaceChildren(el("strong", {}, title), el("span", {}, text));
-    document.getElementById("cards").replaceChildren();
+    const cards = document.getElementById("cards");
+    cards.replaceChildren();
+    if (loading) cards.dataset.loading = ""; // keeps the room, so what follows does not jump up and down
+    else delete cards.dataset.loading;
   }
 
   // Each openRun takes a number; only the latest one may touch the page, so a slower answer (or failure) for a run
@@ -284,7 +288,7 @@
   let latestRequest = 0;
   async function openRun(meta) {
     const request = ++latestRequest;
-    showMessage("Loading run…", `${meta.started_at.slice(0, 16).replace("T", " ")} UTC · ${meta.group || "core"}`);
+    showMessage("Loading run…", `${meta.started_at.slice(0, 16).replace("T", " ")} UTC · ${meta.group || "core"}`, true);
     try {
       const res = await fetch(`data/runs/${encodeURIComponent(meta.id)}.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
