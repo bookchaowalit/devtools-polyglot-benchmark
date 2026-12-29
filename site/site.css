@@ -9,8 +9,9 @@ html, body { margin: 0; background: var(--ds-bg); }
 .pb-cards { display: grid; gap: 16px; min-width: 0; }
 .pb-cards > * { min-width: 0; }
 /* Until the first run is drawn, keep what follows below the screen, so it does not jump (app.js takes data-loading away). */
-@media (scripting: enabled) { .pb-cards[data-loading] { min-height: 100vh; animation: pb-let-go 0s 8s forwards; } }
-@keyframes pb-let-go { to { min-height: 0; } } /* app.js did not come: no empty screen is left */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .pb-cards[data-loading=""] { min-height: 100vh; animation: pb-let-go 0s 8s forwards; } }
+@keyframes pb-let-go { to { min-height: 0; } } /* app.js did not come: no empty screen is left (the shell stops timers with reduced motion) */
+.pb-cards[data-loading="fetch"] { min-height: 100vh; } /* it came: held until the run or an error is there, however slow */
 /* Long repo links and the page title wrap instead of widening the page at large text sizes (WCAG 1.4.10). */
 .ds-main > .ds-note a, .ds-head h1, .pb-limits li { overflow-wrap: anywhere; }
 /* A verdict (value + pill) may take at most half the row, so the metric name keeps room at large text sizes. */

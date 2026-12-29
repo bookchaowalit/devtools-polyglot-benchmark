@@ -279,7 +279,7 @@
     document.getElementById("status").replaceChildren(el("strong", {}, title), el("span", {}, text));
     const cards = document.getElementById("cards");
     cards.replaceChildren();
-    if (loading) cards.dataset.loading = ""; // keeps the room, so what follows does not jump up and down
+    if (loading) cards.dataset.loading = "fetch"; // keeps the room, so what follows does not jump up and down
     else delete cards.dataset.loading;
   }
 
@@ -301,6 +301,7 @@
 
   async function start() {
     const select = document.getElementById("run");
+    document.getElementById("cards").dataset.loading = "fetch";
     try {
       const res = await fetch("data/index.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
