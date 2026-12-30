@@ -1,0 +1,58 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W2-hash",
+  "lane": "rust-axum",
+  "commit": "27847810fcae454b632eaafd970fa41c88237b1b",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "group": "core",
+  "parent": null,
+  "change": "",
+  "runtime": {
+    "language": "rust",
+    "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "framework": "axum+tokio"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "wall_ms": {
+      "median": 68.0985960000271,
+      "min": 67.86374200009959,
+      "max": 68.70801900004153,
+      "runs": [
+        68.49305499986258,
+        68.70801900004153,
+        68.0985960000271,
+        67.86374200009959,
+        67.92595399997481
+      ]
+    },
+    "throughput_mib_s": {
+      "median": 1468.4590560422157,
+      "min": 1455.4341902935603,
+      "max": 1473.5409078953126,
+      "runs": [
+        1460.0020396257787,
+        1455.4341902935603,
+        1468.4590560422157,
+        1473.5409078953126,
+        1472.1913217448089
+      ]
+    },
+    "peak_rss_mib": 3.0078125
+  }
+}

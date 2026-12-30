@@ -1,0 +1,83 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W4-http-db",
+  "lane": "python-fastapi+asyncpg",
+  "commit": "27847810fcae454b632eaafd970fa41c88237b1b",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "group": "python-variants",
+  "parent": "python-fastapi",
+  "change": "asyncpg pool instead of psycopg_pool",
+  "runtime": {
+    "language": "python",
+    "version": "Python 3.12.16",
+    "framework": "fastapi+uvicorn"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "rps": {
+      "median": 1172.1982255016892,
+      "min": 1170.8075986153183,
+      "max": 1175.9286898959301,
+      "runs": [
+        1175.9286898959301,
+        1170.8075986153183,
+        1171.2563307217447,
+        1172.1982255016892,
+        1173.8673477266132
+      ]
+    },
+    "p50_ms": {
+      "median": 42.234847,
+      "min": 42.077813,
+      "max": 42.390511,
+      "runs": [
+        42.077813,
+        42.390511,
+        42.263134,
+        42.234847,
+        42.149681
+      ]
+    },
+    "p95_ms": {
+      "median": 51.493783,
+      "min": 49.101105,
+      "max": 51.664135,
+      "runs": [
+        51.493783,
+        49.101105,
+        51.614635,
+        51.664135,
+        49.164808
+      ]
+    },
+    "p99_ms": {
+      "median": 56.08439,
+      "min": 55.293422,
+      "max": 57.899193000000004,
+      "runs": [
+        56.08439,
+        55.293422,
+        57.899193000000004,
+        56.465449,
+        55.535627
+      ]
+    },
+    "error_rate": 0.0,
+    "peak_rss_mib": 60.26171875
+  }
+}

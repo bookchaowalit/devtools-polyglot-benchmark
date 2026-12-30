@@ -1,0 +1,83 @@
+{
+  "schema": "polyglot-benchmark-lab.result.v1",
+  "workload": "W4-http-db",
+  "lane": "typescript-hono",
+  "commit": "90d98cad7763fb75d10ab678f022d7f029efd3ab",
+  "runner": {
+    "kind": "github-hosted",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "vcpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "group": "typescript-variants",
+  "parent": "typescript-fastify",
+  "change": "Hono (@hono/node-server) instead of Fastify",
+  "runtime": {
+    "language": "typescript",
+    "version": "v22.23.5",
+    "framework": "hono"
+  },
+  "settings": {
+    "repeats": 5,
+    "cli_warmup": 2,
+    "http_seconds": 30,
+    "http_warmup_s": 10,
+    "concurrency": 50,
+    "cold_repeats": 10,
+    "quick": false
+  },
+  "contract_passed": true,
+  "metrics": {
+    "rps": {
+      "median": 5221.893813222891,
+      "min": 5135.3311486544,
+      "max": 5260.917230211728,
+      "runs": [
+        5260.917230211728,
+        5249.0696602150565,
+        5135.3311486544,
+        5175.587640551608,
+        5221.893813222891
+      ]
+    },
+    "p50_ms": {
+      "median": 9.298022,
+      "min": 9.265494,
+      "max": 9.485311999999999,
+      "runs": [
+        9.287915,
+        9.265494,
+        9.485311999999999,
+        9.407139,
+        9.298022
+      ]
+    },
+    "p95_ms": {
+      "median": 11.281740000000001,
+      "min": 11.081159,
+      "max": 11.605296,
+      "runs": [
+        11.081159,
+        11.199587000000001,
+        11.605296,
+        11.294953999999999,
+        11.281740000000001
+      ]
+    },
+    "p99_ms": {
+      "median": 13.265882999999999,
+      "min": 12.340646,
+      "max": 13.678949,
+      "runs": [
+        12.340646,
+        13.129465,
+        13.306374,
+        13.265882999999999,
+        13.678949
+      ]
+    },
+    "error_rate": 0.0,
+    "peak_rss_mib": 116.63671875
+  }
+}
