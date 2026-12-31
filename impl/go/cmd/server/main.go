@@ -98,7 +98,7 @@ func main() {
 		}
 		after, okA := intParam(r, "after", 0)
 		limit, okL := intParam(r, "limit", 50)
-		if !okA || !okL || limit < 1 || limit > 100 {
+		if !okA || !okL || limit < 1 || limit > 100 || after > 1<<31-1 {
 			writeJSON(w, 400, []byte(`{"error":"bad_request"}`))
 			return
 		}

@@ -85,6 +85,11 @@ app = FastAPI(
 )
 
 
+def _number(raw: str) -> int | None:
+    """ASCII digits only, as in the other lanes, and never so many that int() refuses them."""
+    return int(raw) if raw.isascii() and raw.isdigit() and len(raw) <= 18 else None
+
+
 @app.get("/health")
 async def health() -> dict:
     return {"status": "ok"}
@@ -92,7 +97,7 @@ async def health() -> dict:
 
 @app.get("/items/{item_id}")
 async def item(item_id: str):
-    record = ITEMS.get(int(item_id)) if item_id.isdigit() else None
+    record = ITEMS.get(_number(item_id))
     if record is None:
         return Response({"error": "not_found"}, status_code=404)
     return record
@@ -102,7 +107,7 @@ def _int_param(request: Request, name: str, default: int) -> int | None:
     raw = request.query_params.get(name)
     if raw is None:
         return default
-    return int(raw) if raw.isdigit() else None
+    return _number(raw)
 
 
 @app.get("/db/items")
